@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Transcoder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">H.264 for sharing</p>
+      <h1>Web Transcoder</h1>
+      <p class="lede">Drop a video. The upload returns immediately. A worker encodes it in the background, then the finished file is ready to download.</p>
+    </header>
+
+    <form id="upload-form">
+      <label id="drop" class="drop" for="file">
+        <span class="drop-title">Choose a video</span>
+        <span class="drop-hint">MP4, MOV, or WebM, up to 100 MB</span>
+        <input id="file" name="file" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm">
+      </label>
+      <div id="file-chip" class="file-chip" hidden>
+        <span id="file-name"></span>
+        <span id="file-size"></span>
+      </div>
+      <button id="submit" type="submit">Transcode</button>
+    </form>
+
+    <section class="panel" aria-live="polite">
+      <ol id="steps" class="steps">
+        <li data-step="hash">Hash</li>
+        <li data-step="upload">Upload</li>
+        <li data-step="queue">Queue</li>
+        <li data-step="running">Transcode</li>
+        <li data-step="ready">Ready</li>
+      </ol>
+      <p id="status" class="status" role="status">Choose a video to start.</p>
+      <p id="job-id" class="job-id" hidden></p>
+      <p id="cache" class="cache" hidden>Cache hit. This file was already transcoded, so nothing was queued.</p>
+      <a id="download" class="download" hidden>Download H.264 video</a>
+    </section>
+  </main>
+  <script src="sha256.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>

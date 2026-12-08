@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build and packaging output
+dist/
+build/
+*.zip
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

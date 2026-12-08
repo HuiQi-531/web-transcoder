@@ -1,0 +1,11 @@
+{
+  "name": "web-transcoder-worker",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.888.0",
+    "@aws-sdk/client-s3": "3.888.0",
+    "@aws-sdk/client-sqs": "3.888.0",
+    "@aws-sdk/lib-dynamodb": "3.888.0"
+  }
+}
